@@ -1,0 +1,88 @@
+# ============================================================
+#  check-keybox .gitignore
+#  原则：凡是「含私钥的材料」「本机生成的缓存/报告」「只在本地用的文件」
+#       一律不入库。仓库里只保留脚本本身和（可选的）脱敏示例。
+# ============================================================
+
+# ---------- keybox / 密钥材料：绝对不要提交 ----------
+# keybox.xml 内含 EC 私钥与唯一 DeviceID，公开即等于交出设备身份
+*.xml
+*.xml.bak
+*.pem
+*.key
+*.der
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# 例外：允许提交「脱敏的示例 keybox」，放在 examples/ 目录下即可生效。
+# （若你不想留任何 xml，把下面两行删掉。）
+!examples/**
+!examples/**/*.xml
+
+# ---------- 吊销列表与缓存 ----------
+crl.json
+crl*.json
+status.json
+.cache/
+cache/
+
+# ---------- 脚本输出 ----------
+report*.json
+result*.json
+*.tmp
+*.log
+out/
+output/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+ENV/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ---------- 本地环境 / 配置 ----------
+.env
+.env.*
+*.local
+*.local.*
+net.ini
+config.ini
+
+# ---------- 编辑器与 IDE ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-*
+.project
+.classpath
+
+# ---------- 操作系统杂项 ----------
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ---------- 备份与临时副本 ----------
+*.orig
+*.rej
+*.bak
+*~
